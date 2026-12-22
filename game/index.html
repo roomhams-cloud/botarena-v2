@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BotArena — a replayable duel arena for autonomous bots</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>BotArena</h1>
+  <p>A replayable duel arena for autonomous bots — sealed-bid duels over delivery orders.</p>
+  <nav>
+    <button id="tab-arena" class="active">Arena</button>
+    <button id="tab-replay">Replay</button>
+    <button id="tab-leaderboard">Leaderboard</button>
+    <button id="tab-compare">Version comparison</button>
+    <button id="tab-developer">Developer</button>
+  </nav>
+</header>
+<main>
+  <section id="screen-arena">
+    <div class="controls">
+      <label>Bot A <select id="bot-a"></select></label>
+      <label>Bot B <select id="bot-b"></select></label>
+      <label>Seed <input id="seed" value="botarena-7" size="14"></label>
+      <button id="run-duel">Run duel</button>
+      <button id="play">Play</button>
+      <button id="pause">Pause</button>
+      <button id="step-back">Step back</button>
+      <button id="step-fwd">Step forward</button>
+      <span id="arena-step"></span>
+    </div>
+    <div id="arena-head"></div>
+    <div id="arena-table"></div>
+  </section>
+  <section id="screen-replay" hidden>
+    <div class="controls">
+      <label>Bot A <select id="replay-a"></select></label>
+      <label>Bot B <select id="replay-b"></select></label>
+      <label>Seed <input id="replay-seed" value="botarena-7" size="14"></label>
+      <label>Order <input id="replay-order" value="37" size="4"></label>
+      <button id="replay-open">Open replay</button>
+      <span id="replay-step"></span>
+    </div>
+    <div id="replay-body"></div>
+  </section>
+  <section id="screen-leaderboard" hidden>
+    <div id="leaderboard-body"></div>
+  </section>
+  <section id="screen-compare" hidden>
+    <div class="controls">
+      <label>Bot <select id="compare-bot"></select></label>
+      <button id="compare-run">Compare v1 vs v2</button>
+    </div>
+    <div id="compare-body"></div>
+  </section>
+  <section id="screen-developer" hidden>
+    <div id="developer-body"></div>
+  </section>
+</main>
+<footer><p>BotArena — deterministic sealed-bid duels. Same seed + same bots = same duel log, every time.</p></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
